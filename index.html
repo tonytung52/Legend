@@ -1,0 +1,1557 @@
+# Legend
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026世界盃裝備雙雄｜足球鞋傳奇 × 巴基斯坦製球神話</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #06090f;
+    --bg2: #0a0f1a;
+    --navy: #0d1526;
+    --gold: #c9a84c;
+    --gold2: #e8c96b;
+    --gold3: #f5dfa0;
+    --boot-accent: #e85d2f;    /* 足球鞋：燃橙 */
+    --boot-glow: #ff8c42;
+    --ball-accent: #2ecc71;    /* 足球：翠綠 */
+    --ball-glow: #58e89a;
+    --neon-cycle: #00e5ff;
+    --text: #e8e0d0;
+    --text-dim: #9a9080;
+    --card-border: rgba(201,168,76,0.25);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans TC', sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* ── CANVAS PARTICLES ── */
+  #canvas-bg {
+    position: fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ── TICKER ── */
+  #ticker-wrap {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: linear-gradient(90deg, #0d1526 0%, #141e33 50%, #0d1526 100%);
+    border-bottom: 1px solid rgba(201,168,76,0.4);
+    height: 36px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+  #ticker-label {
+    flex-shrink: 0;
+    background: var(--gold);
+    color: #06090f;
+    font-weight: 700;
+    font-size: 11px;
+    padding: 0 12px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+  #ticker-content {
+    flex: 1;
+    overflow: hidden;
+  }
+  #ticker-inner {
+    display: inline-block;
+    white-space: nowrap;
+    font-size: 12.5px;
+    color: var(--gold2);
+    letter-spacing: 0.5px;
+  }
+
+  /* ── WRAPPER ── */
+  .page-wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 24px 160px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    text-align: center;
+    padding: 60px 20px 40px;
+  }
+  .hero-eyebrow {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    opacity: 0.8;
+  }
+  .hero-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(22px, 4vw, 42px);
+    font-weight: 900;
+    line-height: 1.15;
+    background: linear-gradient(135deg, #c9a84c 0%, #f5dfa0 30%, #e8c96b 55%, #c9a84c 75%, #fff8e0 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 4s linear infinite;
+    margin-bottom: 18px;
+  }
+  @keyframes shimmer {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+  }
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(15px, 2.2vw, 20px);
+    font-style: italic;
+    color: var(--text-dim);
+    margin-bottom: 30px;
+  }
+  .hero-divider {
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 40px;
+  }
+
+  /* ── INTRO DUAL BADGE ── */
+  .dual-badge {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 60px;
+  }
+  @media (max-width: 600px) { .dual-badge { grid-template-columns: 1fr; } }
+
+  .badge-card {
+    border-radius: 12px;
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid;
+    transition: transform 0.3s;
+  }
+  .badge-card:hover { transform: translateY(-4px); }
+  .badge-card.boot {
+    background: linear-gradient(135deg, #1a0e08 0%, #12080a 100%);
+    border-color: rgba(232,93,47,0.4);
+    box-shadow: 0 0 30px rgba(232,93,47,0.12), inset 0 0 40px rgba(232,93,47,0.05);
+  }
+  .badge-card.ball {
+    background: linear-gradient(135deg, #081a0e 0%, #08120a 100%);
+    border-color: rgba(46,204,113,0.4);
+    box-shadow: 0 0 30px rgba(46,204,113,0.12), inset 0 0 40px rgba(46,204,113,0.05);
+  }
+  .badge-icon { font-size: 40px; margin-bottom: 12px; }
+  .badge-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .badge-card.boot .badge-title { color: var(--boot-glow); }
+  .badge-card.ball .badge-title { color: var(--ball-glow); }
+  .badge-desc {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 36px;
+    padding-top: 60px;
+  }
+  .section-icon { font-size: 32px; }
+  .section-title-wrap {}
+  .section-eyebrow {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .section-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 700;
+    color: var(--text);
+  }
+  .section-title span.boot { color: var(--boot-glow); }
+  .section-title span.ball { color: var(--ball-glow); }
+  .section-rule {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(201,168,76,0.4), transparent);
+  }
+
+  /* ── BRAND COMPARE GRID ── */
+  .brand-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin-bottom: 48px;
+  }
+  .brand-card {
+    border-radius: 12px;
+    padding: 24px;
+    border: 1px solid var(--card-border);
+    background: linear-gradient(135deg, rgba(13,21,38,0.9) 0%, rgba(6,9,15,0.95) 100%);
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s;
+  }
+  .brand-card.revealed { opacity: 1; transform: translateY(0); }
+  .brand-card:hover {
+    box-shadow: 0 0 30px var(--neon-glow,rgba(201,168,76,0.2));
+    border-color: var(--neon-color, rgba(201,168,76,0.5));
+  }
+  .brand-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--brand-color, var(--gold));
+  }
+  .brand-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .brand-logo-area {
+    width: 48px; height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    background: rgba(255,255,255,0.05);
+    flex-shrink: 0;
+  }
+  .brand-name {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .brand-tagline {
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+  }
+  .brand-stat-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 13px;
+  }
+  .brand-stat-row:last-of-type { border-bottom: none; }
+  .stat-label { color: var(--text-dim); }
+  .stat-value { color: var(--text); font-weight: 500; text-align: right; max-width: 55%; }
+  .stat-value.hl { font-weight: 700; }
+  .brand-stars {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .brand-stars .label { font-size: 11px; color: var(--text-dim); }
+  .star-bar {
+    flex: 1;
+    height: 5px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .star-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 1s ease 0.3s;
+  }
+  .score-badge {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 13px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: rgba(201,168,76,0.15);
+    color: var(--gold2);
+    border: 1px solid rgba(201,168,76,0.3);
+  }
+
+  /* ── NEON GLOW CARDS (cycling) ── */
+  .brand-card:nth-child(1) { --neon-color: rgba(0,229,255,0.5); --neon-glow: rgba(0,229,255,0.15); }
+  .brand-card:nth-child(2) { --neon-color: rgba(255,100,50,0.5); --neon-glow: rgba(255,100,50,0.15); }
+  .brand-card:nth-child(3) { --neon-color: rgba(180,0,255,0.5); --neon-glow: rgba(180,0,255,0.15); }
+  .brand-card:nth-child(4) { --neon-color: rgba(255,220,0,0.5); --neon-glow: rgba(255,220,0,0.15); }
+
+  /* ── STAT HIGHLIGHT BOX ── */
+  .highlight-box {
+    border-radius: 12px;
+    padding: 28px 28px;
+    margin: 30px 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 24px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .highlight-box.revealed { opacity: 1; transform: translateY(0); }
+  .highlight-box.boot-box {
+    background: linear-gradient(135deg, rgba(26,14,8,0.8) 0%, rgba(12,8,10,0.9) 100%);
+    border: 1px solid rgba(232,93,47,0.3);
+    box-shadow: 0 0 40px rgba(232,93,47,0.08);
+  }
+  .highlight-box.ball-box {
+    background: linear-gradient(135deg, rgba(8,26,14,0.8) 0%, rgba(8,12,10,0.9) 100%);
+    border: 1px solid rgba(46,204,113,0.3);
+    box-shadow: 0 0 40px rgba(46,204,113,0.08);
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: 700;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .boot-box .stat-num { color: var(--boot-glow); }
+  .ball-box .stat-num { color: var(--ball-glow); }
+  .stat-desc {
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  /* ── ACCORDION ── */
+  .accordion-wrap {
+    margin: 30px 0;
+  }
+  .accordion-item {
+    margin-bottom: 10px;
+    border-radius: 10px;
+    border: 1px solid var(--card-border);
+    overflow: hidden;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .accordion-item.revealed { opacity: 1; transform: translateX(0); }
+  .accordion-btn {
+    width: 100%;
+    background: rgba(13,21,38,0.7);
+    border: none;
+    color: var(--text);
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+    transition: background 0.2s;
+    gap: 12px;
+  }
+  .accordion-btn:hover { background: rgba(201,168,76,0.08); }
+  .accordion-btn .acc-left { display: flex; align-items: center; gap: 10px; }
+  .acc-icon { font-size: 18px; flex-shrink: 0; }
+  .acc-arrow {
+    font-size: 18px;
+    transition: transform 0.3s;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+  .accordion-item.open .acc-arrow { transform: rotate(180deg); }
+  .accordion-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+  .accordion-content {
+    padding: 18px 20px 22px 48px;
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: #c0b8a8;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    background: rgba(6,9,15,0.5);
+  }
+  .accordion-content p { margin-bottom: 10px; }
+  .accordion-content strong { color: var(--gold2); }
+
+  /* ── COMPARISON TABLE ── */
+  .compare-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 30px 0;
+    border-radius: 12px;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .compare-table.revealed { opacity: 1; transform: translateY(0); }
+  .compare-table th {
+    padding: 14px 16px;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(13,21,38,0.95);
+    border-bottom: 1px solid rgba(201,168,76,0.25);
+    text-align: left;
+  }
+  .compare-table th:not(:first-child) { text-align: center; }
+  .compare-table td {
+    padding: 13px 16px;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    background: rgba(8,11,20,0.8);
+    vertical-align: top;
+  }
+  .compare-table td:not(:first-child) { text-align: center; }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table td:first-child { color: var(--text-dim); font-size: 12.5px; }
+  .compare-table td.boot-col { color: var(--boot-glow); font-weight: 500; }
+  .compare-table td.ball-col { color: var(--ball-glow); font-weight: 500; }
+  .compare-table tr:nth-child(odd) td { background: rgba(13,21,38,0.5); }
+  .th-boot { color: var(--boot-glow) !important; }
+  .th-ball { color: var(--ball-glow) !important; }
+
+  /* ── VERDICT ── */
+  .verdict-section {
+    margin: 60px 0 30px;
+    padding: 40px 36px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(13,21,38,0.9), rgba(6,9,15,0.95));
+    border: 1px solid rgba(201,168,76,0.3);
+    box-shadow: 0 0 60px rgba(201,168,76,0.06);
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .verdict-section.revealed { opacity: 1; transform: translateY(0); }
+  .verdict-section::before {
+    content: '⚖';
+    position: absolute;
+    top: -20px; right: -20px;
+    font-size: 120px;
+    opacity: 0.04;
+    line-height: 1;
+  }
+  .verdict-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(16px, 2.5vw, 22px);
+    color: var(--gold2);
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  .verdict-body {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(15px, 2vw, 18px);
+    line-height: 1.9;
+    color: #c8c0b0;
+  }
+  .verdict-body strong { color: var(--gold3); }
+  .verdict-body em { color: var(--boot-glow); font-style: normal; }
+  .verdict-body .b { color: var(--ball-glow); }
+
+  /* ── MUSIC CAPSULE ── */
+  #music-capsule {
+    position: fixed;
+    bottom: 20px; left: 50%;
+    transform: translateX(-50%);
+    z-index: 200;
+    background: rgba(8,11,20,0.92);
+    backdrop-filter: blur(16px);
+    border-radius: 50px;
+    padding: 10px 20px 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 280px;
+    max-width: 380px;
+    animation: gold-border 4s linear infinite;
+  }
+  @keyframes gold-border {
+    0%,100% { box-shadow: 0 0 0 1.5px rgba(201,168,76,0.6), 0 4px 20px rgba(0,0,0,0.5); }
+    25%      { box-shadow: 0 0 0 1.5px rgba(255,200,60,0.9), 0 4px 30px rgba(201,168,76,0.25); }
+    50%      { box-shadow: 0 0 0 1.5px rgba(240,180,40,0.7), 0 4px 20px rgba(0,0,0,0.5); }
+    75%      { box-shadow: 0 0 0 1.5px rgba(255,215,80,0.8), 0 4px 30px rgba(201,168,76,0.2); }
+  }
+  #play-btn {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+  #play-btn:hover { transform: scale(1.1); }
+  .capsule-seek {
+    flex: 1;
+    -webkit-appearance: none;
+    height: 3px;
+    border-radius: 2px;
+    background: rgba(255,255,255,0.15);
+    cursor: pointer;
+    outline: none;
+  }
+  .capsule-seek::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--gold2);
+    cursor: pointer;
+  }
+  .capsule-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+    max-width: 120px;
+  }
+  .capsule-song {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--gold2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .capsule-artist {
+    font-size: 10px;
+    color: var(--text-dim);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    padding: 40px 20px 100px;
+    color: var(--text-dim);
+    font-size: 12px;
+    letter-spacing: 1px;
+    line-height: 2;
+  }
+  .footer a { color: var(--gold); text-decoration: none; }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.revealed { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- CANVAS PARTICLES -->
+<canvas id="canvas-bg"></canvas>
+
+<!-- TICKER -->
+<div id="ticker-wrap">
+  <div id="ticker-label">⚽ 2026 FIFA</div>
+  <div id="ticker-content">
+    <span id="ticker-inner"></span>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="page-wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-eyebrow">2026 FIFA World Cup｜裝備深度評析</p>
+    <h1 class="hero-title">足球鞋傳奇 × 球的神話</h1>
+    <p class="hero-sub">Nike、Adidas、Puma 的戰靴之爭　與　席亞科特的靜默傳奇</p>
+    <div class="hero-divider"></div>
+
+    <!-- DUAL BADGE -->
+    <div class="dual-badge">
+      <div class="badge-card boot reveal">
+        <div class="badge-icon">👟</div>
+        <div class="badge-title">足球鞋製造傳奇</div>
+        <p class="badge-desc">Nike、Adidas、Puma 三大品牌合計壟斷逾九成球員腳上的舞台，從 Mbappé 的燃橙刺客，到 Messi 的「最後一支探戈」，每一雙鞋都是品牌商戰的最前線。</p>
+      </div>
+      <div class="badge-card ball reveal">
+        <div class="badge-icon">⚽</div>
+        <div class="badge-title">巴基斯坦製球神話</div>
+        <p class="badge-desc">巴基斯坦錫亞科特每天出口 30 萬顆足球，供應全球逾七成用球。2026 年世界盃官方用球 Trionda，正是出自這座「世界足球工廠」。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       PART 1：足球鞋
+  ═══════════════════════════════════════ -->
+  <div class="section-header reveal">
+    <span class="section-icon">👟</span>
+    <div class="section-title-wrap">
+      <p class="section-eyebrow">PART ONE</p>
+      <h2 class="section-title"><span class="boot">足球鞋製造傳奇</span>｜品牌商戰全解析</h2>
+    </div>
+    <div class="section-rule"></div>
+  </div>
+
+  <!-- 關鍵數字 -->
+  <div class="highlight-box boot-box reveal">
+    <div class="stat-item">
+      <span class="stat-num">42.79%</span>
+      <span class="stat-desc">Nike 本屆球員<br>覆蓋率（534人）</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">18.27%</span>
+      <span class="stat-desc">Adidas F50<br>最多人穿著（228人）</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">92.55%</span>
+      <span class="stat-desc">三大品牌<br>合計壟斷比例</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">2026</span>
+      <span class="stat-desc">史上第一次<br>粉紅風暴席捲世界盃</span>
+    </div>
+  </div>
+
+  <!-- 品牌卡片 -->
+  <div class="brand-grid">
+    <!-- NIKE -->
+    <div class="brand-card" style="--brand-color: #e85d2f;">
+      <div class="brand-header">
+        <div class="brand-logo-area">✔</div>
+        <div>
+          <div class="brand-name">Nike</div>
+          <div class="brand-tagline">BREAKOUT PACK · MERCURIAL</div>
+        </div>
+      </div>
+      <div class="brand-stat-row"><span class="stat-label">球員覆蓋率</span><span class="stat-value hl" style="color:#ff8c42">42.79%（534人）</span></div>
+      <div class="brand-stat-row"><span class="stat-label">旗艦代言</span><span class="stat-value">Mbappé / Haaland / Ronaldo</span></div>
+      <div class="brand-stat-row"><span class="stat-label">主力鞋款</span><span class="stat-value">Mercurial Superfly 11</span></div>
+      <div class="brand-stat-row"><span class="stat-label">粉紅主題</span><span class="stat-value">Breakout Pack</span></div>
+      <div class="brand-stat-row"><span class="stat-label">地區優勢</span><span class="stat-value">亞太51.9%、北美45.5%</span></div>
+      <div class="brand-stars">
+        <span class="label">市佔</span>
+        <div class="star-bar"><div class="star-fill" style="width:85%;background:linear-gradient(90deg,#e85d2f,#ff8c42);"></div></div>
+        <span class="score-badge">★ 4.3</span>
+      </div>
+    </div>
+
+    <!-- ADIDAS -->
+    <div class="brand-card" style="--brand-color: #2d9cdb;">
+      <div class="brand-header">
+        <div class="brand-logo-area">🔷</div>
+        <div>
+          <div class="brand-name">Adidas</div>
+          <div class="brand-tagline">ROAD TO GLORY · F50</div>
+        </div>
+      </div>
+      <div class="brand-stat-row"><span class="stat-label">球員覆蓋率</span><span class="stat-value hl" style="color:#5bbcf8">約 40%（挑戰 Nike）</span></div>
+      <div class="brand-stat-row"><span class="stat-label">旗艦代言</span><span class="stat-value">Messi / Yamal / Dembélé</span></div>
+      <div class="brand-stat-row"><span class="stat-label">最熱鞋款</span><span class="stat-value">F50（18.27%，228人）</span></div>
+      <div class="brand-stat-row"><span class="stat-label">第二熱鞋款</span><span class="stat-value">Predator（12.82%）</span></div>
+      <div class="brand-stat-row"><span class="stat-label">地區優勢</span><span class="stat-value">歐洲41.6%、南美46.1%</span></div>
+      <div class="brand-stars">
+        <span class="label">市佔</span>
+        <div class="star-bar"><div class="star-fill" style="width:80%;background:linear-gradient(90deg,#2d9cdb,#56ccf2);"></div></div>
+        <span class="score-badge">★ 4.4</span>
+      </div>
+    </div>
+
+    <!-- PUMA -->
+    <div class="brand-card" style="--brand-color: #b44fff;">
+      <div class="brand-header">
+        <div class="brand-logo-area">🐆</div>
+        <div>
+          <div class="brand-name">Puma</div>
+          <div class="brand-tagline">SHOWTIME PACK · FUTURE</div>
+        </div>
+      </div>
+      <div class="brand-stat-row"><span class="stat-label">球員覆蓋率</span><span class="stat-value">約 7%</span></div>
+      <div class="brand-stat-row"><span class="stat-label">旗艦代言</span><span class="stat-value">Neymar / Havertz / Gakpo</span></div>
+      <div class="brand-stat-row"><span class="stat-label">雙主力</span><span class="stat-value">Future（創意）/ Ultra（速度）</span></div>
+      <div class="brand-stat-row"><span class="stat-label">主題配色</span><span class="stat-value">Poison Pink（毒紅）</span></div>
+      <div class="brand-stat-row"><span class="stat-label">Pulisic限定</span><span class="stat-value">美國旗白底藍星</span></div>
+      <div class="brand-stars">
+        <span class="label">市佔</span>
+        <div class="star-bar"><div class="star-fill" style="width:35%;background:linear-gradient(90deg,#b44fff,#d580ff);"></div></div>
+        <span class="score-badge">★ 3.6</span>
+      </div>
+    </div>
+
+    <!-- SKECHERS / NB -->
+    <div class="brand-card" style="--brand-color: #f0c040;">
+      <div class="brand-header">
+        <div class="brand-logo-area">🆕</div>
+        <div>
+          <div class="brand-name">新挑戰者</div>
+          <div class="brand-tagline">SKECHERS · NEW BALANCE · MIZUNO</div>
+        </div>
+      </div>
+      <div class="brand-stat-row"><span class="stat-label">Skechers 代言</span><span class="stat-value">Harry Kane（SKX款）</span></div>
+      <div class="brand-stat-row"><span class="stat-label">Mizuno 市佔</span><span class="stat-value">2.32%（日系利基）</span></div>
+      <div class="brand-stat-row"><span class="stat-label">主題</span><span class="stat-value">Sunset / Pure Ambition</span></div>
+      <div class="brand-stat-row"><span class="stat-label">策略定位</span><span class="stat-value">純粹主義者的利基選擇</span></div>
+      <div class="brand-stat-row"><span class="stat-label">三大品牌外合計</span><span class="stat-value">僅約 7.45% 瓜分</span></div>
+      <div class="brand-stars">
+        <span class="label">影響力</span>
+        <div class="star-bar"><div class="star-fill" style="width:25%;background:linear-gradient(90deg,#f0c040,#f5d86e);"></div></div>
+        <span class="score-badge">★ 3.0</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 足球鞋 ACCORDION -->
+  <div class="accordion-wrap">
+    <div class="accordion-item reveal">
+      <button class="accordion-btn" onclick="toggleAcc(this)">
+        <span class="acc-left"><span class="acc-icon">🌸</span>為什麼全場都在穿粉紅色？</span>
+        <span class="acc-arrow">▼</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          <p>2026年世界盃被媒體戲稱為「桃紅世界盃」。Nike、Adidas、Puma、New Balance、Skechers幾乎異口同聲推出粉系主題，是巧合還是圈套？</p>
+          <p>Nike足球鞋設計師 Odinga Nimako 坦言：<strong>「粉紅色最能在綠草坪上提升能見度，同時給運動員帶來自信。」</strong>Adidas則從南美文化汲取靈感，Puma名之為「毒粉（Poison Pink）」，各自包裝卻殊途同歸。</p>
+          <p>鞋業設計師 Christian Tresser（曾任職Nike、Adidas、Reebok）一語道破：<strong>「這就是所有人共用同一個趨勢分析來源的結果。」</strong>然而粉紅浪潮也有反效果：場上球員腳色高度相似，讓球迷失去辨識度。</p>
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item reveal">
+      <button class="accordion-btn" onclick="toggleAcc(this)">
+        <span class="acc-left"><span class="acc-icon">🏆</span>Adidas vs Nike：鞋款戰場誰稱霸？</span>
+        <span class="acc-arrow">▼</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          <p>以<strong>球員數量</strong>論，Nike 仍以 42.79% 領先，但這數字與2018年的62.8%、2022年的50.06%相比，持續萎縮。</p>
+          <p>以<strong>最多人穿著的單一鞋款</strong>論，Adidas F50以18.27%（228名球員）略勝Nike Mercurial的17.07%（213人），完成重要的象徵性勝利。</p>
+          <p>以<strong>明星陣容</strong>論，Nike擁有Mbappé、Haaland、Cristiano Ronaldo；Adidas則以Messi的金色「El Último Tango」限定鞋搶盡眼球。最終評斷：<strong>Nike量大、Adidas質精、Puma個性鮮明、新品牌正在崛起。</strong></p>
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item reveal">
+      <button class="accordion-btn" onclick="toggleAcc(this)">
+        <span class="acc-left"><span class="acc-icon">⭐</span>Mbappé x Nike Mercurial Superfly 11 紀念版</span>
+        <span class="acc-arrow">▼</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          <p>Mbappé 成為法國隊史最多進球射手（58球），超越 Giroud 的歷史紀錄。Nike 特別打造一雙 Mercurial Superfly 11 紀念版：<strong>鞋跟外側輕印「58」字樣</strong>，正好在他出戰第100場法國隊賽事的世界盃揭曉。</p>
+          <p>此外，Messi的客製版「El Último Tango」（最後一支探戈）以阿根廷天藍白配金色點綴，成為2026年最受矚目的定製足球鞋，也極可能是球王生涯最後一雙世界盃戰靴。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       PART 2：足球製造
+  ═══════════════════════════════════════ -->
+  <div class="section-header reveal" style="padding-top:80px;">
+    <span class="section-icon">⚽</span>
+    <div class="section-title-wrap">
+      <p class="section-eyebrow">PART TWO</p>
+      <h2 class="section-title"><span class="ball">巴基斯坦製球神話</span>｜席亞科特的靜默傳奇</h2>
+    </div>
+    <div class="section-rule"></div>
+  </div>
+
+  <!-- 關鍵數字 -->
+  <div class="highlight-box ball-box reveal">
+    <div class="stat-item">
+      <span class="stat-num">70%</span>
+      <span class="stat-desc">席亞科特供應<br>全球足球比例</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">4屆</span>
+      <span class="stat-desc">Forward Sports<br>連續製造世界盃官球</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">30萬</span>
+      <span class="stat-desc">每天離開席亞科特<br>工廠的足球數量</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">500Hz</span>
+      <span class="stat-desc">Trionda 內建<br>動態感應晶片頻率</span>
+    </div>
+  </div>
+
+  <!-- TRIONDA 介紹 -->
+  <div class="accordion-wrap">
+    <div class="accordion-item reveal">
+      <button class="accordion-btn" onclick="toggleAcc(this)">
+        <span class="acc-left"><span class="acc-icon">🌊</span>Trionda：三波之球的誕生</span>
+        <span class="acc-arrow">▼</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          <p>「Trionda」字義來自西班牙語：<strong>「Tri」代表三個主辦國</strong>（美國、加拿大、墨西哥），<strong>「Onda」意為波浪</strong>。球身圖案融入楓葉（加拿大·紅）、老鷹（墨西哥·綠）、星形（美國·藍），底色白。</p>
+          <p>技術亮點：<strong>僅四片熱黏接面板</strong>，是世界盃史上面板數量最少的比賽用球；內建500Hz動態感應晶片，即時回傳球的軌跡資料，支援半自動越位判定及VAR系統，大幅提升裁判精準度。</p>
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item reveal">
+      <button class="accordion-btn" onclick="toggleAcc(this)">
+        <span class="acc-left"><span class="acc-icon">🏭</span>Forward Sports：一家人的三十五年傳奇</span>
+        <span class="acc-arrow">▼</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          <p>1991年，前巴基斯坦鐵路工程師 <strong>Khawaja Masood Akhtar</strong> 在席亞科特以20名員工、一間小房間起家，創立 Forward Sports Private Limited。創業初期每月僅生產1,000顆足球，苦撐多年。</p>
+          <p>轉捩點在1994年：<strong>Adidas 主動敲門</strong>。此後合作從歐冠、德甲、法甲延伸至世界盃。2014年Brazuca（巴西）→2018年Telstar 18（俄羅斯）→2022年Al Rihla（卡達）→2026年Trionda，<strong>連續四屆官方比賽用球出自同一座巴基斯坦工廠</strong>。</p>
+          <p>如今每年產出 <strong>2,050萬顆足球</strong>，公司引進雷射裁切、自動化機械，交貨週期從90天壓縮至15天。<strong>「科技改變了一切，如果我們沒有適應，就會被淘汰。」</strong> Akhtar說。</p>
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item reveal">
+      <button class="accordion-btn" onclick="toggleAcc(this)">
+        <span class="acc-left"><span class="acc-icon">🌍</span>席亞科特：從未踢進世界盃，卻從未缺席</span>
+        <span class="acc-arrow">▼</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          <p>巴基斯坦從未晉級世界盃正賽，在FIFA排名中掛在198位。但<strong>自1982年西班牙世界盃起</strong>，每一屆世界盃的官方比賽用球，都源自席亞科特的工廠雙手。</p>
+          <p>這座城市人口約450萬，人均收入卻是巴基斯坦最高（逾3,000美元），超越金融重鎮喀拉蚩。全市約有<strong>150至200家足球製造廠</strong>，其中大型廠約20至25家。女性工人是重要支柱，Akhtar 推動廠車接送、醫療補貼，確保女性能安心投入生產線。</p>
+          <p>瑞士攝影師 Stefan Bohrer 記錄這座城市後感嘆：<strong>「每天30萬顆球從這些工廠出發，帶著工人的熱情與工藝走向全球每一個角落。」</strong></p>
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item reveal">
+      <button class="accordion-btn" onclick="toggleAcc(this)">
+        <span class="acc-left"><span class="acc-icon">🔬</span>從手縫到感應晶片：製造工藝的四十年演進</span>
+        <span class="acc-arrow">▼</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          <p>1982年席亞科特以傳統手縫技術製作首顆世界盃用球 Adidas Tango España；2007年轉型熱黏接技術（Thermo-bonded），此後陸續引進機械縫合、覆膜足球技術，直至2026年 Trionda 的感應晶片嵌入。</p>
+          <p>每顆世界盃用球的研發周期長達<strong>三至四年</strong>，涉及縫線精準度、圓度、耐久性及各種天候條件下的飛行測試。熱黏接聚氨酯面板搭配流線幾何設計，讓 Trionda 的吸水量大幅降低，氣動性能超越歷代。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       COMPARE TABLE
+  ═══════════════════════════════════════ -->
+  <div class="section-header reveal" style="padding-top:70px;">
+    <span class="section-icon">⚖️</span>
+    <div class="section-title-wrap">
+      <p class="section-eyebrow">HEAD TO HEAD</p>
+      <h2 class="section-title">兩大傳奇｜對比總評</h2>
+    </div>
+    <div class="section-rule"></div>
+  </div>
+
+  <table class="compare-table reveal">
+    <thead>
+      <tr>
+        <th>比較維度</th>
+        <th class="th-boot">👟 足球鞋品牌</th>
+        <th class="th-ball">⚽ 巴基斯坦足球</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>核心主角</td>
+        <td class="boot-col">Nike / Adidas / Puma</td>
+        <td class="ball-col">Forward Sports（席亞科特）</td>
+      </tr>
+      <tr>
+        <td>歷史起點</td>
+        <td class="boot-col">Nike成立1964、Adidas 1949</td>
+        <td class="ball-col">席亞科特製球逾百年，1982年起製世界盃官球</td>
+      </tr>
+      <tr>
+        <td>2026年角色</td>
+        <td class="boot-col">球員腳上的品牌商戰</td>
+        <td class="ball-col">比賽唯一用球 Trionda 製造商</td>
+      </tr>
+      <tr>
+        <td>科技含量</td>
+        <td class="boot-col">碳纖板、Zoom Air氣墊、針織鞋面</td>
+        <td class="ball-col">500Hz感應晶片、四片熱黏接、VAR即時資料</td>
+      </tr>
+      <tr>
+        <td>市場影響力</td>
+        <td class="boot-col">Nike 42.79%＋Adidas 40%壟斷球員腳</td>
+        <td class="ball-col">全球足球供應量70%來自席亞科特</td>
+      </tr>
+      <tr>
+        <td>明星效應</td>
+        <td class="boot-col">Mbappé / Messi / Haaland 等超級代言</td>
+        <td class="ball-col">每一粒進球背後的無名英雄</td>
+      </tr>
+      <tr>
+        <td>商業模式</td>
+        <td class="boot-col">高利潤品牌授權＋代言行銷</td>
+        <td class="ball-col">代工製造，以量取勝、品質至上</td>
+      </tr>
+      <tr>
+        <td>全球知名度</td>
+        <td class="boot-col">全球消費者皆知</td>
+        <td class="ball-col">業界熟悉，大眾幾乎不知</td>
+      </tr>
+      <tr>
+        <td>與世界盃的關係</td>
+        <td class="boot-col">爭取最多球員穿著、媒體曝光</td>
+        <td class="ball-col">自1982年起從未缺席，連續供應官球</td>
+      </tr>
+      <tr>
+        <td>本屆最大亮點</td>
+        <td class="boot-col">粉紅浪潮 + Mbappé限定58号鞋</td>
+        <td class="ball-col">Trionda：四片面板＋500Hz晶片首次登場</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ═══════════════════════════════════════
+       PART 3：知名戰將
+  ═══════════════════════════════════════ -->
+  <div class="section-header reveal" style="padding-top:80px;">
+    <span class="section-icon">⭐</span>
+    <div class="section-title-wrap">
+      <p class="section-eyebrow">PART THREE</p>
+      <h2 class="section-title"><span style="color:#ffd700;">本屆知名戰將</span>｜傳奇謝幕與新王加冕</h2>
+    </div>
+    <div class="section-rule"></div>
+  </div>
+
+  <!-- 球星卡片 GRID -->
+  <div class="player-grid">
+
+    <div class="player-card reveal" style="--p-color:#c9a84c;">
+      <div class="p-pos-badge">FW</div>
+      <div class="p-header">
+        <div class="p-flag">🇦🇷</div>
+        <div>
+          <div class="p-name">梅西</div>
+          <div class="p-eng">Lionel Messi</div>
+          <div class="p-club">Inter Miami・Adidas F50</div>
+        </div>
+        <div class="p-age-box">38<br><span>歲</span></div>
+      </div>
+      <div class="p-tags">
+        <span class="ptag gold">第六屆世足</span>
+        <span class="ptag">最長傳奇</span>
+        <span class="ptag">帽子戲法</span>
+      </div>
+      <div class="p-stats-row">
+        <div class="p-stat"><span class="p-num">26</span><span class="p-lbl">世足出賽場</span></div>
+        <div class="p-stat"><span class="p-num">16</span><span class="p-lbl">世足進球（追平紀錄）</span></div>
+        <div class="p-stat"><span class="p-num">195</span><span class="p-lbl">國家隊出賽</span></div>
+      </div>
+      <p class="p-desc">以38歲之齡首戰對阿爾及利亞上演帽子戲法，成為世界盃史上最年長戴帽球員，並追平克洛澤的16球歷史紀錄。身穿「El Último Tango」（最後探戈）金色 Adidas 限定戰靴，可能是球王生涯最後一雙世界盃戰靴。</p>
+    </div>
+
+    <div class="player-card reveal" style="--p-color:#e85d2f;">
+      <div class="p-pos-badge">FW</div>
+      <div class="p-header">
+        <div class="p-flag">🇫🇷</div>
+        <div>
+          <div class="p-name">姆巴佩</div>
+          <div class="p-eng">Kylian Mbappé</div>
+          <div class="p-club">Real Madrid・Nike Mercurial</div>
+        </div>
+        <div class="p-age-box">27<br><span>歲</span></div>
+      </div>
+      <div class="p-tags">
+        <span class="ptag gold">金靴熱門</span>
+        <span class="ptag">法國隊史進球王</span>
+        <span class="ptag">限定版#58</span>
+      </div>
+      <div class="p-stats-row">
+        <div class="p-stat"><span class="p-num">12</span><span class="p-lbl">本屆累計進球</span></div>
+        <div class="p-stat"><span class="p-num">58</span><span class="p-lbl">法國隊史進球</span></div>
+        <div class="p-stat"><span class="p-num">100</span><span class="p-lbl">法國隊出賽場</span></div>
+      </div>
+      <p class="p-desc">法國隊史最多進球射手，超越 Giroud 的58球紀錄。Nike 特製 Mercurial Superfly 11 紀念版，鞋跟印上「58」。對塞內加爾梅開二度，正以驚人速度逼近克洛澤的世界盃16球歷史紀錄。</p>
+    </div>
+
+    <div class="player-card reveal" style="--p-color:#2ecc71;">
+      <div class="p-pos-badge">FW</div>
+      <div class="p-header">
+        <div class="p-flag">🇳🇴</div>
+        <div>
+          <div class="p-name">哈蘭德</div>
+          <div class="p-eng">Erling Haaland</div>
+          <div class="p-club">Man City・Nike Mercurial</div>
+        </div>
+        <div class="p-age-box">25<br><span>歲</span></div>
+      </div>
+      <div class="p-tags">
+        <span class="ptag gold">世足首秀</span>
+        <span class="ptag">挪威時隔28年</span>
+        <span class="ptag">首戰梅開二度</span>
+      </div>
+      <div class="p-stats-row">
+        <div class="p-stat"><span class="p-num">2</span><span class="p-lbl">首戰進球</span></div>
+        <div class="p-stat"><span class="p-num">4:1</span><span class="p-lbl">首戰比數（vs伊拉克）</span></div>
+        <div class="p-stat"><span class="p-num">195</span><span class="p-lbl">俱樂部生涯進球</span></div>
+      </div>
+      <p class="p-desc">挪威時隔28年重返世界盃，哈蘭德首度踏上最大舞台。首戰對伊拉克便梅開二度，展現他在俱樂部賽場的致命火力。梅西首戰帽子戲法後，哈蘭德在社群發文：「梅西真的是個瘋子！」</p>
+    </div>
+
+    <div class="player-card reveal" style="--p-color:#56ccf2;">
+      <div class="p-pos-badge">FW</div>
+      <div class="p-header">
+        <div class="p-flag">🇪🇸</div>
+        <div>
+          <div class="p-name">亞馬爾</div>
+          <div class="p-eng">Lamine Yamal</div>
+          <div class="p-club">Barcelona・Adidas F50</div>
+        </div>
+        <div class="p-age-box">18<br><span>歲</span></div>
+      </div>
+      <div class="p-tags">
+        <span class="ptag gold">本屆最年輕巨星</span>
+        <span class="ptag">新梅西？</span>
+        <span class="ptag">F50主力</span>
+      </div>
+      <div class="p-stats-row">
+        <div class="p-stat"><span class="p-num">18</span><span class="p-lbl">世足年齡</span></div>
+        <div class="p-stat"><span class="p-num">2007</span><span class="p-lbl">出生年份</span></div>
+        <div class="p-stat"><span class="p-num">F50</span><span class="p-lbl">本屆最多人穿著鞋款</span></div>
+      </div>
+      <p class="p-desc">18歲扛起西班牙進攻大旗，獨特過人節奏與天賦常被拿來與年輕時的梅西相提並論。Adidas 以他搭配 Messi 共同為 F50 代言，成為本屆最受矚目的世代交棒象徵。</p>
+    </div>
+
+    <div class="player-card reveal" style="--p-color:#ff6b6b;">
+      <div class="p-pos-badge">FW</div>
+      <div class="p-header">
+        <div class="p-flag">🇵🇹</div>
+        <div>
+          <div class="p-name">C羅</div>
+          <div class="p-eng">Cristiano Ronaldo</div>
+          <div class="p-club">Al Nassr・Nike（金色限定）</div>
+        </div>
+        <div class="p-age-box">41<br><span>歲</span></div>
+      </div>
+      <div class="p-tags">
+        <span class="ptag gold">六屆世足傳奇</span>
+        <span class="ptag">940+ 生涯進球</span>
+        <span class="ptag">金色限定戰靴</span>
+      </div>
+      <div class="p-stats-row">
+        <div class="p-stat"><span class="p-num">6</span><span class="p-lbl">世足出賽屆</span></div>
+        <div class="p-stat"><span class="p-num">143</span><span class="p-lbl">葡萄牙進球</span></div>
+        <div class="p-stat"><span class="p-num">41</span><span class="p-lbl">世足資格賽進球（史上最多）</span></div>
+      </div>
+      <p class="p-desc">41歲強行出征，挑戰史上首位六屆皆上場球員。Nike 為其打造全金色限定戰靴，紀念第六屆征戰。C羅在資格賽出球紀錄上為史上第一，生涯進球已突破940球，持續追逐1,000球的歷史里程碑。</p>
+    </div>
+
+    <div class="player-card reveal" style="--p-color:#9b59b6;">
+      <div class="p-pos-badge">MF</div>
+      <div class="p-header">
+        <div class="p-flag">🇬🇧</div>
+        <div>
+          <div class="p-name">貝林漢</div>
+          <div class="p-eng">Jude Bellingham</div>
+          <div class="p-club">Real Madrid・Adidas Predator</div>
+        </div>
+        <div class="p-age-box">22<br><span>歲</span></div>
+      </div>
+      <div class="p-tags">
+        <span class="ptag gold">最帥球員Top5</span>
+        <span class="ptag">英格蘭核心</span>
+        <span class="ptag">Predator</span>
+      </div>
+      <div class="p-stats-row">
+        <div class="p-stat"><span class="p-num">22</span><span class="p-lbl">年齡</span></div>
+        <div class="p-stat"><span class="p-num">#8</span><span class="p-lbl">黃金比例最帥排名</span></div>
+        <div class="p-stat"><span class="p-num">皇馬</span><span class="p-lbl">現效力俱樂部</span></div>
+      </div>
+      <p class="p-desc">22歲已躋身世界頂級球星行列。精湛球技、戰術素養與沉穩心態三位一體，是英格蘭最重要的中場核心。DreamAI 黃金比例顏值研究中躋身前十，更被評為本屆最具觀賞性的球員之一。</p>
+    </div>
+
+    <div class="player-card reveal" style="--p-color:#f39c12;">
+      <div class="p-pos-badge">FW</div>
+      <div class="p-header">
+        <div class="p-flag">🇰🇷</div>
+        <div>
+          <div class="p-name">孫興慜</div>
+          <div class="p-eng">Son Heung-min</div>
+          <div class="p-club">LA FC・Nike</div>
+        </div>
+        <div class="p-age-box">33<br><span>歲</span></div>
+      </div>
+      <div class="p-tags">
+        <span class="ptag gold">亞洲一哥</span>
+        <span class="ptag">主場作戰</span>
+        <span class="ptag">最帥Top6</span>
+      </div>
+      <div class="p-stats-row">
+        <div class="p-stat"><span class="p-num">33</span><span class="p-lbl">年齡</span></div>
+        <div class="p-stat"><span class="p-num">LA</span><span class="p-lbl">近主場出征</span></div>
+        <div class="p-stat"><span class="p-num">#6</span><span class="p-lbl">顏值黃金比例排名</span></div>
+      </div>
+      <p class="p-desc">告別熱刺轉戰洛杉磯FC，在北美作戰幾近主場優勢。DreamAI 顏值研究排名第六，是亞洲足球旗幟性人物。韓國能否在本屆突破，孫興慜的發揮至關重要。</p>
+    </div>
+
+    <div class="player-card reveal" style="--p-color:#1abc9c;">
+      <div class="p-pos-badge">FW</div>
+      <div class="p-header">
+        <div class="p-flag">🇧🇷</div>
+        <div>
+          <div class="p-name">維尼修斯</div>
+          <div class="p-eng">Vinicius Junior</div>
+          <div class="p-club">Real Madrid・Nike</div>
+        </div>
+        <div class="p-age-box">24<br><span>歲</span></div>
+      </div>
+      <div class="p-tags">
+        <span class="ptag gold">巴西頭號招牌</span>
+        <span class="ptag">森巴技術流</span>
+        <span class="ptag">邊路破壞王</span>
+      </div>
+      <div class="p-stats-row">
+        <div class="p-stat"><span class="p-num">24</span><span class="p-lbl">年齡</span></div>
+        <div class="p-stat"><span class="p-num">皇馬</span><span class="p-lbl">所屬俱樂部</span></div>
+        <div class="p-stat"><span class="p-num">10</span><span class="p-lbl">巴西隊背號</span></div>
+      </div>
+      <p class="p-desc">在內馬爾淡出後正式接班，成為森巴軍團頭號招牌。代表足球場上最純粹的個人技術與速度突破，是目前世界邊路破壞力最強的翼鋒之一。巴西能否重奪失落多年的冠軍，繫於他的發揮。</p>
+    </div>
+
+  </div><!-- end player-grid -->
+
+  <!-- 顏值研究小圖 -->
+  <div class="beauty-rank-box reveal">
+    <div class="br-title">🔬 DreamAI 黃金比例顏值研究｜本屆前五名</div>
+    <div class="br-list">
+      <div class="br-item"><span class="br-rank">🥇 1</span><span class="br-player">德保羅 Rodrigo De Paul</span><span class="br-country">🇦🇷</span><span class="br-score">74.18%</span></div>
+      <div class="br-item"><span class="br-rank">🥈 2</span><span class="br-player">哈佛茲 Kai Havertz</span><span class="br-country">🇩🇪</span><span class="br-score">74.10%</span></div>
+      <div class="br-item"><span class="br-rank">🥉 3</span><span class="br-player">馬度亞基 Noni Madueke</span><span class="br-country">🇬🇧</span><span class="br-score">73.29%</span></div>
+      <div class="br-item"><span class="br-rank">  4</span><span class="br-player">沙拉 Mohamed Salah</span><span class="br-country">🇪🇬</span><span class="br-score">—</span></div>
+      <div class="br-item"><span class="br-rank">  5</span><span class="br-player">恩德里克 Endrick</span><span class="br-country">🇧🇷</span><span class="br-score">—</span></div>
+    </div>
+    <p class="br-note">研究由DreamAI SRL分析150位搜尋熱度最高的世界盃球員臉部黃金比例數據</p>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       PART 4：志強 KY 6768
+  ═══════════════════════════════════════ -->
+  <div class="section-header reveal" style="padding-top:80px;">
+    <span class="section-icon">🇹🇼</span>
+    <div class="section-title-wrap">
+      <p class="section-eyebrow">PART FOUR</p>
+      <h2 class="section-title"><span style="color:#e8c96b;">志強-KY（6768）</span>｜台灣足球鞋代工王者</h2>
+    </div>
+    <div class="section-rule"></div>
+  </div>
+
+  <!-- 志強關鍵數字 -->
+  <div class="highlight-box reveal" style="background:linear-gradient(135deg,rgba(26,20,8,0.85),rgba(12,10,6,0.95));border:1px solid rgba(201,168,76,0.35);box-shadow:0 0 40px rgba(201,168,76,0.08);">
+    <div class="stat-item">
+      <span class="stat-num" style="color:#f5dfa0;">21%</span>
+      <span class="stat-desc">全球足球鞋<br>代工市佔率</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" style="color:#f5dfa0;">4,500萬</span>
+      <span class="stat-desc">年產能<br>（雙數）</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" style="color:#f5dfa0;">6座</span>
+      <span class="stat-desc">海外廠區<br>（越南＋柬埔寨）</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" style="color:#f5dfa0;">203億</span>
+      <span class="stat-desc">2025年<br>全年營收（元）</span>
+    </div>
+  </div>
+
+  <!-- 志強公司卡 -->
+  <div class="yk-grid">
+
+    <div class="yk-card reveal">
+      <div class="yk-card-title">🏭 公司概覽</div>
+      <div class="brand-stat-row"><span class="stat-label">正式名稱</span><span class="stat-value">志強國際企業股份有限公司</span></div>
+      <div class="brand-stat-row"><span class="stat-label">股票代號</span><span class="stat-value hl" style="color:#f5dfa0;">6768（TSE上市）</span></div>
+      <div class="brand-stat-row"><span class="stat-label">董事長</span><span class="stat-value">陳維家</span></div>
+      <div class="brand-stat-row"><span class="stat-label">掛牌日期</span><span class="stat-value">2021年4月</span></div>
+      <div class="brand-stat-row"><span class="stat-label">英文名</span><span class="stat-value">Sports Gear Co., Ltd.</span></div>
+      <div class="brand-stat-row"><span class="stat-label">登記地</span><span class="stat-value">英屬開曼群島（KY）</span></div>
+      <div class="brand-stat-row"><span class="stat-label">競爭對手</span><span class="stat-value">寶成(9904)・豐泰(9910)</span></div>
+    </div>
+
+    <div class="yk-card reveal">
+      <div class="yk-card-title">📦 客戶與產品</div>
+      <div class="brand-stat-row"><span class="stat-label">最大客戶</span><span class="stat-value hl" style="color:#58e89a;">Adidas（佔營收5~6成）</span></div>
+      <div class="brand-stat-row"><span class="stat-label">第二大客戶</span><span class="stat-value">Nike（足球鞋佔35%）</span></div>
+      <div class="brand-stat-row"><span class="stat-label">其他客戶</span><span class="stat-value">Brooks・ASICS</span></div>
+      <div class="brand-stat-row"><span class="stat-label">主力產品</span><span class="stat-value">足球鞋（85%運動鞋）</span></div>
+      <div class="brand-stat-row"><span class="stat-label">其他產品</span><span class="stat-value">跑鞋、棒球鞋、休閒鞋</span></div>
+      <div class="brand-stat-row"><span class="stat-label">Adidas滲透率</span><span class="stat-value">前3大足球鞋供應商</span></div>
+      <div class="brand-stat-row"><span class="stat-label">Nike滲透率</span><span class="stat-value">前3大足球鞋供應商</span></div>
+    </div>
+
+    <div class="yk-card reveal">
+      <div class="yk-card-title">🌏 生產基地</div>
+      <div class="brand-stat-row"><span class="stat-label">越南廠（7成出貨）</span><span class="stat-value">志雄・志中・志寧・大華・大河</span></div>
+      <div class="brand-stat-row"><span class="stat-label">柬埔寨廠</span><span class="stat-value">志寨廠</span></div>
+      <div class="brand-stat-row"><span class="stat-label">印尼廠</span><span class="stat-value">2025年投產，2H26放量</span></div>
+      <div class="brand-stat-row"><span class="stat-label">葡萄牙</span><span class="stat-value">SGP子公司（歐洲佈局）</span></div>
+      <div class="brand-stat-row"><span class="stat-label">市場區域</span><span class="stat-value">美洲41%・歐洲36%・亞洲13%</span></div>
+      <div class="brand-stat-row"><span class="stat-label">非中國產能</span><span class="stat-value">近100%（貿易戰護城河）</span></div>
+    </div>
+
+    <div class="yk-card reveal">
+      <div class="yk-card-title">📊 2026最新財報</div>
+      <div class="brand-stat-row"><span class="stat-label">Q1稅後純益</span><span class="stat-value">2.41億元</span></div>
+      <div class="brand-stat-row"><span class="stat-label">Q1 EPS</span><span class="stat-value hl" style="color:#ff8c42;">1.2元（年減55.2%）</span></div>
+      <div class="brand-stat-row"><span class="stat-label">Q1毛利率</span><span class="stat-value">16.5%（印尼新廠磨合）</span></div>
+      <div class="brand-stat-row"><span class="stat-label">3月營收</span><span class="stat-value hl" style="color:#58e89a;">24.47億（月增77%，歷史新高）</span></div>
+      <div class="brand-stat-row"><span class="stat-label">1~5月累計營收</span><span class="stat-value">93.02億（年減5.76%）</span></div>
+      <div class="brand-stat-row"><span class="stat-label">2025全年營收</span><span class="stat-value">203.74億元</span></div>
+      <div class="brand-stat-row"><span class="stat-label">法人預估EPS</span><span class="stat-value">約7.5元（2026全年）</span></div>
+    </div>
+
+  </div><!-- end yk-grid -->
+
+  <!-- 志強世足受惠 Accordion -->
+  <div class="accordion-wrap" style="margin-top:24px;">
+    <div class="accordion-item reveal">
+      <button class="accordion-btn" onclick="toggleAcc(this)">
+        <span class="acc-left"><span class="acc-icon">⚽</span>志強如何直接受惠於2026世界盃？</span>
+        <span class="acc-arrow">▼</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          <p>足球鞋出貨在世界盃前有明顯前置週期：<strong>1月開始拉貨、3月至4月達高峰</strong>，這正是2026年3月單月營收創歷史新高（月增77%）的主因。賽後還有第二波：品牌補充庫存、消費者效法球星購買。</p>
+          <p>志強為Adidas最大足球鞋代工商，而Adidas本屆主力鞋款 <strong>F50（含Messi聯名）</strong>成為全場最多球員穿著的鞋款（18.27%），直接帶動志強F50相關訂單激增。Nike的Mercurial Superfly 11（Mbappé同款）同樣出自志強供應鏈。</p>
+          <p>法人指出：<strong>全年出貨預計4,300至4,400萬雙，年成長10%</strong>；2H26印尼廠開始放量後動能更強，全年營收有望再創新高。</p>
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item reveal">
+      <button class="accordion-btn" onclick="toggleAcc(this)">
+        <span class="acc-left"><span class="acc-icon">📈</span>投資觀察：優勢、風險與法人看法</span>
+        <span class="acc-arrow">▼</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          <p><strong>三大護城河：</strong>①全球足球鞋代工市占21%，規模效應顯著；②近100%非中國產能，貿易戰衝擊極小；③已成Adidas、Nike兩大品牌的前3大足球鞋供應商，客戶黏性高。</p>
+          <p><strong>短期逆風：</strong>Q1毛利率受印尼廠新產線磨合期成本拖累（16.5%，季減1.7個百分點）；原物料成本波動及匯率（主要美元兌越南盾）為持續風險；法人近期偏向減持，技術面量能偏弱。</p>
+          <p><strong>中長期動能：</strong>印尼廠2H26放量、Brooks/ASICS訂單持續成長、2026世足後品牌補庫存拉貨。法人估全年EPS約7.5元，本益比8.9倍（截至資料日），相較同業偏低，後續值得觀察。</p>
+          <p style="color:#9a9080;font-size:12px;margin-top:8px;">⚠ 以上資料僅供參考，非投資建議。投資涉及風險，請自行評估。</p>
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item reveal">
+      <button class="accordion-btn" onclick="toggleAcc(this)">
+        <span class="acc-left"><span class="acc-icon">🌐</span>供應鏈大者恆大：志強的產業位置</span>
+        <span class="acc-arrow">▼</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          <p>製鞋供應鏈正進入「大者恆大」時代：國際品牌客戶傾向委託少數大型代工廠，導入自動化流程降低庫存壓力，使得小廠逐漸出局，訂單集中至頭部廠商。志強在這波浪潮中是明顯受益者。</p>
+          <p>由於品牌客戶（尤其Nike）期望降低中國生產比重以迴避貿易戰風險，具備高越南/印尼產能比例的志強，競爭優勢更加凸顯。<strong>全球每5雙足球鞋，就有1雙出自志強之手</strong>——這個21%市占率背後，是與兩大品牌超過三成以上的深度滲透。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       PART 5：三角關係比較
+  ═══════════════════════════════════════ -->
+  <div class="section-header reveal" style="padding-top:80px;">
+    <span class="section-icon">🔗</span>
+    <div class="section-title-wrap">
+      <p class="section-eyebrow">PART FIVE</p>
+      <h2 class="section-title">三角關係｜<span style="color:#ff8c42;">球星</span> × <span style="color:#e8c96b;">志強KY</span> × <span style="color:#58e89a;">足球</span></h2>
+    </div>
+    <div class="section-rule"></div>
+  </div>
+
+  <div class="triangle-wrap reveal">
+    <div class="triangle-node player-node">
+      <div class="tn-icon">⭐</div>
+      <div class="tn-title">世界級球星</div>
+      <div class="tn-sub">Messi・Mbappé・Haaland</div>
+    </div>
+    <div class="triangle-lines">
+      <div class="tl-line tl-a">
+        <span class="tl-label">穿著Adidas/Nike足球鞋<br>品牌付代言費</span>
+      </div>
+      <div class="tl-line tl-b">
+        <span class="tl-label">Trionda球被球星踢<br>每場皆在最大舞台曝光</span>
+      </div>
+      <div class="tl-line tl-c">
+        <span class="tl-label">志強製造球星同款鞋<br>世足訂單帶動業績</span>
+      </div>
+    </div>
+    <div class="triangle-node boot-node">
+      <div class="tn-icon">🇹🇼</div>
+      <div class="tn-title">志強KY（6768）</div>
+      <div class="tn-sub">全球足球鞋代工王者</div>
+    </div>
+    <div class="triangle-node ball-node">
+      <div class="tn-icon">⚽</div>
+      <div class="tn-title">Trionda官方用球</div>
+      <div class="tn-sub">巴基斯坦席亞科特製造</div>
+    </div>
+  </div>
+
+  <!-- 三方終極比較表 -->
+  <table class="compare-table reveal" style="margin-top:30px;">
+    <thead>
+      <tr>
+        <th>維度</th>
+        <th style="color:#ffd700;">⭐ 世界球星</th>
+        <th style="color:#f5dfa0;">🇹🇼 志強KY</th>
+        <th style="color:#58e89a;">⚽ 巴基斯坦製球</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>核心角色</td>
+        <td style="color:#ffd700;">比賽主角・品牌代言人</td>
+        <td style="color:#f5dfa0;">足球鞋代工製造商</td>
+        <td style="color:#58e89a;">官方用球製造商</td>
+      </tr>
+      <tr>
+        <td>與世界盃關係</td>
+        <td style="color:#ffd700;">在場上競技</td>
+        <td style="color:#f5dfa0;">製造球星腳上的鞋</td>
+        <td style="color:#58e89a;">製造場上唯一用球</td>
+      </tr>
+      <tr>
+        <td>與Adidas連結</td>
+        <td style="color:#ffd700;">Messi・Yamal穿F50代言</td>
+        <td style="color:#f5dfa0;">Adidas占志強5~6成營收</td>
+        <td style="color:#58e89a;">Adidas設計・Forward Sports製造</td>
+      </tr>
+      <tr>
+        <td>全球知名度</td>
+        <td style="color:#ffd700;">億萬球迷熟知</td>
+        <td style="color:#f5dfa0;">台股投資人知道</td>
+        <td style="color:#58e89a;">業界熟悉，大眾不知</td>
+      </tr>
+      <tr>
+        <td>商業模式</td>
+        <td style="color:#ffd700;">代言費＋獎金</td>
+        <td style="color:#f5dfa0;">代工製造，出貨計酬</td>
+        <td style="color:#58e89a;">代工製造，量大取勝</td>
+      </tr>
+      <tr>
+        <td>2026年亮點</td>
+        <td style="color:#ffd700;">梅西帽子戲法・姆巴佩58球</td>
+        <td style="color:#f5dfa0;">3月營收歷史新高・世足拉貨</td>
+        <td style="color:#58e89a;">Trionda 500Hz晶片首次登場</td>
+      </tr>
+      <tr>
+        <td>受益世足方式</td>
+        <td style="color:#ffd700;">直接：競技曝光、獎金</td>
+        <td style="color:#f5dfa0;">間接：品牌拉升訂單量</td>
+        <td style="color:#58e89a;">直接：每場必用、無可替代</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- VERDICT -->
+  <div class="verdict-section reveal">
+    <div class="verdict-title">⚖ 評論總結：一顆球、一雙鞋、一張股票</div>
+    <div class="verdict-body">
+      <p>2026年世界盃，是一場三重奏：<strong style="color:#ffd700;">球星</strong>在鏡頭前起舞，<strong style="color:#58e89a;">巴基斯坦的球</strong>在草地上滾動，<strong style="color:#f5dfa0;">台灣的鞋</strong>在球星腳下奔跑。</p>
+      <p style="margin:14px 0;">梅西穿著 Adidas F50 的「最後探戈」上演帽子戲法，那雙鞋很可能出自志強KY越南廠的生產線；哈蘭德踢進的那粒球，是來自巴基斯坦席亞科特工人手中縫合的 Trionda；姆巴佩的58號 Mercurial 紀念版，背後同樣是代工廠商精密的製程。</p>
+      <p>球星是故事的主角，品牌是故事的行銷者，<span class="b">但志強KY與席亞科特才是讓這個故事得以實現的造物者</span>。每一個進球的震撼時刻，都同時是台灣製造業與巴基斯坦工藝的無聲勝利。</p>
+      <p style="margin-top:14px;">足球世界的榮光，從來不只屬於站在聚光燈下的人——<strong>那些讓聚光燈有意義的人，同樣值得被看見。</strong></p>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div>資料來源：FashionNetwork · Footpack · CNN · Gulf News · Wikipedia · Muslim Network TV · Khaleej Times</div>
+  <div>ETtoday · 遠見雜誌 · CMoney · 優分析UAnalyze · 鏡週刊 · Goodinfo · nStock · 大紀元</div>
+  <div style="margin-top:8px;">Edited / Integrated / Designed by <a href="https://tonytung52.github.io" target="_blank">t-s-y</a></div>
+  <div>© 2026 FIFA World Cup Equipment Analysis｜投資資訊僅供參考，非投資建議</div>
+</div>
+
+<!-- MUSIC CAPSULE -->
+<div id="music-capsule">
+  <button id="play-btn" onclick="togglePlay()">▶</button>
+  <input type="range" class="capsule-seek" id="seek-bar" min="0" max="100" value="0" oninput="seekTo(this.value)">
+  <div class="capsule-info">
+    <span class="capsule-song">Waka Waka</span>
+    <span class="capsule-artist">Shakira · 2010 FIFA</span>
+  </div>
+</div>
+<audio id="bg-audio" loop>
+  <!-- 使用外部 Shakira Waka Waka，無版權問題：此為示範，實際請替換為base64 -->
+</audio>
+
+<script>
+// ── CANVAS PARTICLES ──
+const canvas = document.getElementById('canvas-bg');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
+
+function resizeCanvas() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+
+function createParticle() {
+  return {
+    x: Math.random() * W,
+    y: Math.random() * H,
+    r: Math.random() * 1.5 + 0.3,
+    vx: (Math.random() - 0.5) * 0.3,
+    vy: (Math.random() - 0.5) * 0.3,
+    alpha: Math.random() * 0.5 + 0.1,
+    color: Math.random() > 0.5 ? '#c9a84c' : (Math.random() > 0.5 ? '#2ecc71' : '#e85d2f')
+  };
+}
+
+function initParticles() {
+  particles = [];
+  for (let i = 0; i < 120; i++) particles.push(createParticle());
+}
+
+function animParticles() {
+  ctx.clearRect(0, 0, W, H);
+  particles.forEach(p => {
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0) p.x = W;
+    if (p.x > W) p.x = 0;
+    if (p.y < 0) p.y = H;
+    if (p.y > H) p.y = 0;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = p.color;
+    ctx.globalAlpha = p.alpha;
+    ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(animParticles);
+}
+
+window.addEventListener('resize', () => { resizeCanvas(); initParticles(); });
+resizeCanvas(); initParticles(); animParticles();
+
+// ── TICKER ──
+const tickerTexts = [
+  '⚽ 2026 FIFA World Cup 正式開幕 · 美國、加拿大、墨西哥三國聯合主辦',
+  '👟 Nike 以42.79%繼續領跑，Adidas F50以18.27%成最多人穿著單一鞋款',
+  '🌸 史無前例！各大品牌齊推粉紅戰靴，世界盃草坪變身桃紅海洋',
+  '⚽ Adidas Trionda官方用球 · 出自巴基斯坦席亞科特 Forward Sports',
+  '🏭 席亞科特每天出口30萬顆足球，供應全球逾70%用球',
+  '⭐ Forward Sports 連續製造第四屆世界盃官方比賽用球',
+  '🔬 Trionda 內建500Hz感應晶片，支援半自動越位判定與VAR系統',
+  '👟 Mbappé 成法國隊史最多進球射手58球 · Nike打造限定紀念版Mercurial',
+  '🌟 Messi「El Último Tango」金色限定鞋 · 傳奇球王的最後探戈',
+  '📊 三大品牌Nike/Adidas/Puma合計壟斷92.55%球員腳上的足球鞋市場',
+  '🌍 巴基斯坦從未晉級世界盃，卻自1982年起從未缺席——每屆都在球場中央'
+];
+
+const tickerEl = document.getElementById('ticker-inner');
+let tickerPos = 0;
+let tickerStr = tickerTexts.join('   ·   ') + '   ·   ';
+tickerEl.textContent = tickerStr + tickerStr;
+let tickerX = 0;
+
+function animTicker() {
+  tickerX -= 1;
+  const singleW = tickerEl.scrollWidth / 2;
+  if (-tickerX >= singleW) tickerX = 0;
+  tickerEl.style.transform = `translateX(${tickerX}px)`;
+  requestAnimationFrame(animTicker);
+}
+animTicker();
+
+// ── SCROLL REVEAL ──
+const reveals = document.querySelectorAll('.reveal, .brand-card, .accordion-item, .highlight-box, .compare-table, .verdict-section');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('revealed'), i * 60);
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+reveals.forEach(el => observer.observe(el));
+
+// ── ACCORDION ──
+function toggleAcc(btn) {
+  const item = btn.closest('.accordion-item');
+  const body = item.querySelector('.accordion-body');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.accordion-item.open').forEach(i => {
+    i.classList.remove('open');
+    i.querySelector('.accordion-body').style.maxHeight = null;
+  });
+  if (!isOpen) {
+    item.classList.add('open');
+    body.style.maxHeight = body.scrollHeight + 'px';
+  }
+}
+
+// ── MUSIC CAPSULE ──
+const audio = document.getElementById('bg-audio');
+const playBtn = document.getElementById('play-btn');
+const seekBar = document.getElementById('seek-bar');
+let isPlaying = false;
+
+function togglePlay() {
+  if (!audio.src || audio.src === window.location.href) {
+    playBtn.textContent = '♪';
+    return;
+  }
+  if (isPlaying) {
+    audio.pause();
+    playBtn.textContent = '▶';
+  } else {
+    audio.play().catch(() => {});
+    playBtn.textContent = '⏸';
+  }
+  isPlaying = !isPlaying;
+}
+
+audio.addEventListener('timeupdate', () => {
+  if (audio.duration) {
+    seekBar.value = (audio.currentTime / audio.duration) * 100;
+  }
+});
+
+function seekTo(val) {
+  if (audio.duration) {
+    audio.currentTime = (val / 100) * audio.duration;
+  }
+}
+</script>
+</body>
+</html>
